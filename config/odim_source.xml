@@ -124,6 +124,8 @@
   <hu CCCC="HABM" org="218">
     <hubud plc="Budapest" rad="HU42" wmo="12843"></hubud>
     <hunap plc="Napkor" rad="HU43" wmo="12892"></hunap>
+    <husze plc="Szentes" rad="HU44" wmo="12985"></husze>
+    <huhar plc="Harmashegy" rad="HU45" wmo="12940"></huhar>
     <hupog plc="Pogányvár" rad="HU90" wmo="12921"></hupog>
   </hu>
   <is CCCC="BIRK" org="213">
