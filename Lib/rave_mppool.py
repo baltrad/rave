@@ -34,7 +34,7 @@ from rave_defines import RAVE_MULTIPROCESSING_MAX_TASKS_PER_WORKER
 
 ## Inherit Process
 #  @param Process object
-class NonDaemonProcess(multiprocessing.Process):
+class NonDaemonProcess(multiprocessing.get_context('fork').Process):
     @property
     def daemon(self):
         return False
@@ -44,7 +44,7 @@ class NonDaemonProcess(multiprocessing.Process):
         pass
 
 
-class NonDaemonContext(type(multiprocessing.get_context())):
+class NonDaemonContext(type(multiprocessing.get_context('fork'))):
     Process = NonDaemonProcess
 
 
