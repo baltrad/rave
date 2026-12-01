@@ -364,25 +364,25 @@ int CompositeUtils_getObjectSource(RaveCoreObject* obj, char* source, int nlen)
     memset(source, 0, sizeof(char)*nlen);
     if (RAVE_OBJECT_CHECK_TYPE(obj, &PolarVolume_TYPE)) {
       const char* objsrc = PolarVolume_getSource((PolarVolume_t*)obj);
-      if (objsrc != NULL && strlen(objsrc) < nlen - 1) {
+      if (objsrc != NULL && strlen(objsrc) < (size_t)nlen - 1) {
         strncpy(source, objsrc, nlen);
         result = strlen(source);
       }
      } else if (RAVE_OBJECT_CHECK_TYPE(obj, &PolarScan_TYPE)) {
       const char* objsrc = PolarScan_getSource((PolarScan_t*)obj);
-      if (objsrc != NULL && strlen(objsrc) < nlen - 1) {
+      if (objsrc != NULL && strlen(objsrc) < (size_t)nlen - 1) {
         strncpy(source, objsrc, nlen);
         result = strlen(source);
       }
     } else if (RAVE_OBJECT_CHECK_TYPE(obj, &Cartesian_TYPE)) {
       const char* objsrc = Cartesian_getSource((Cartesian_t*)obj);
-      if (objsrc != NULL && strlen(objsrc) < nlen - 1) {
+      if (objsrc != NULL && strlen(objsrc) < (size_t)nlen - 1) {
         strncpy(source, objsrc, nlen);
         result = strlen(source);
       }
     } else if (RAVE_OBJECT_CHECK_TYPE(obj, &CartesianVolume_TYPE)) {
       const char* objsrc = CartesianVolume_getSource((CartesianVolume_t*)obj);
-      if (objsrc != NULL && strlen(objsrc) < nlen - 1) {
+      if (objsrc != NULL && strlen(objsrc) < (size_t)nlen - 1) {
         strncpy(source, objsrc, nlen);
         result = strlen(source);
       }
@@ -732,34 +732,35 @@ int CompositeUtils_getVerticalMaxValue(
   PolarNavigationInfo* navinfo,
   double* qiv)
 {
-  RaveCoreObject* obj = NULL;
   PolarNavigationInfo info;
 
   RAVE_ASSERT((object != NULL) , "object == NULL");
   RAVE_ASSERT((vtype != NULL), "vtype == NULL");
   RAVE_ASSERT((vvalue != NULL), "vvalue == NULL");
 
-  if (RAVE_OBJECT_CHECK_TYPE(obj, &PolarScan_TYPE)) {
-    *vtype = PolarScan_getNearestConvertedParameterValue((PolarScan_t*)obj, quantity, lon, lat, vvalue, &info);
+  if (RAVE_OBJECT_CHECK_TYPE(object, &PolarScan_TYPE)) {
+    *vtype = PolarScan_getNearestConvertedParameterValue((PolarScan_t*)object, quantity, lon, lat, vvalue, &info);
     if (qiFieldName != NULL && qiv != NULL) {
-      if (!PolarScan_getQualityValueAt((PolarScan_t*)obj, quantity, info.ri, info.ai, qiFieldName, 0, qiv)) {
+      if (!PolarScan_getQualityValueAt((PolarScan_t*)object, quantity, info.ri, info.ai, qiFieldName, 0, qiv)) {
+        *qiv = 0.0;
+      }
+    }
+  } else if (RAVE_OBJECT_CHECK_TYPE(object, &PolarVolume_TYPE)) {
+    *vtype = PolarVolume_getConvertedVerticalMaxValue((PolarVolume_t*)object, quantity, lon, lat, vvalue, &info);
+    if (qiFieldName != NULL && qiv != NULL) {
+      if (!PolarVolume_getQualityValueAt((PolarVolume_t*)object, quantity, info.ei, info.ri, info.ai, qiFieldName, 0, qiv)) {
         *qiv = 0.0;
       }
     }
   } else {
-    *vtype = PolarVolume_getConvertedVerticalMaxValue((PolarVolume_t*)obj, quantity, lon, lat, vvalue, &info);
-    if (qiFieldName != NULL && qiv != NULL) {
-      if (!PolarVolume_getQualityValueAt((PolarVolume_t*)obj, quantity, info.ei, info.ri, info.ai, qiFieldName, 0, qiv)) {
-        *qiv = 0.0;
-      }
-    }
+    RAVE_ERROR0("Passing on object != SCAN & VOLUME");
+    return 0;
   }
 
   if (navinfo != NULL) {
     *navinfo = info;
   }
 
-  RAVE_OBJECT_RELEASE(obj);
   return 1;
 }
 
