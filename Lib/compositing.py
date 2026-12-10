@@ -743,19 +743,19 @@ class compositing(object):
     def _interpolation_method_repr(self):
         if self.interpolation_method == _pycomposite.InterpolationMethod_NEAREST:
             return "NEAREST_VALUE"
-        elif self.selection_method == _pycomposite.InterpolationMethod_LINEAR_HEIGHT:
+        elif self.interpolation_method == _pycomposite.InterpolationMethod_LINEAR_HEIGHT:
             return "LINEAR_HEIGHT"
-        elif self.selection_method == _pycomposite.InterpolationMethod_LINEAR_RANGE:
+        elif self.interpolation_method == _pycomposite.InterpolationMethod_LINEAR_RANGE:
             return "LINEAR_RANGE"
-        elif self.selection_method == _pycomposite.InterpolationMethod_LINEAR_AZIMUTH:
+        elif self.interpolation_method == _pycomposite.InterpolationMethod_LINEAR_AZIMUTH:
             return "LINEAR_AZIMUTH"
-        elif self.selection_method == _pycomposite.InterpolationMethod_LINEAR_RANGE_AND_AZIMUTH:
+        elif self.interpolation_method == _pycomposite.InterpolationMethod_LINEAR_RANGE_AND_AZIMUTH:
             return "LINEAR_RANGE_AND_AZIMUTH"
-        elif self.selection_method == _pycomposite.InterpolationMethod_LINEAR_3D:
+        elif self.interpolation_method == _pycomposite.InterpolationMethod_LINEAR_3D:
             return "LINEAR_3D"
-        elif self.selection_method == _pycomposite.InterpolationMethod_QUADRATIC_HEIGHT:
+        elif self.interpolation_method == _pycomposite.InterpolationMethod_QUADRATIC_HEIGHT:
             return "QUADRATIC_HEIGHT"
-        elif self.selection_method == _pycomposite.InterpolationMethod_QUADRATIC_3D:
+        elif self.interpolation_method == _pycomposite.InterpolationMethod_QUADRATIC_3D:
             return "QUADRATIC_3D"
 
     ##
