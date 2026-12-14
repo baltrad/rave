@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rave-quality-chain-registry>
+	<dkste links="distance,scansun,hac-increment,ropo,beamb,hac-filter,qi-total"></dkste>
+
+	<sekkr category="insect_detection">
+		<link ref="rave-overshooting">
+			<arguments>
+				<argument name="something">some sort of value</argument>
+			</arguments>
+		</link>
+		<link ref="radvol-spike" />
+	</sekkr>
+	<sekkr category="qpe">
+		<link ref="rave-overshooting" />
+	</sekkr>
+	<selek category="insect_detection">
+		<link ref="rave-overshooting" />
+		<link ref="radvol-att" />
+	</selek>
+	<sevax>
+		<link ref="rave-spike" />
+		<link ref="radvol-att" />
+	</sevax>
+
+</rave-quality-chain-registry>

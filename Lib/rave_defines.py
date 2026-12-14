@@ -160,18 +160,27 @@ LOGLEVEL = "info"
 LOGPIDFILE = os.path.join(RAVEETC, 'rave_pgf_log_server.pid')
 SYSLOG_FORMAT = "%(name)s: %(levelname)-8s %(message)s"
 LOGFILE_FORMAT = "%(asctime)-15s %(levelname)-8s %(message)s"
-if sys.platform == "darwin":
-    SYSLOG = "/var/run/syslog"
-else:
-    SYSLOG = "/dev/log"
 
 # Can be stdout or logfile but logfile might result in unordered log entries since there will be more than one
 # process writing to same file
 LOGGER_TYPE = "syslog"
 
+TOOLBOX_LOGTYPE = "stderr"  # Can be "logfile, stderr and syslog". If nothing specified it is assumed stderr.
+TOOLBOX_LOGFILE = None
+TOOLBOX_LOGLEVEL = "info"
+TOOLBOX_LOGID = "rave[rave.baltrad.eu]"
+TOOLBOX_LOGFACILITY = "local3"
+
+if sys.platform == "darwin":
+    SYSLOG = "/var/run/syslog"
+else:
+    SYSLOG = "/dev/log"
+
 ODIM_SOURCE_FILE = os.path.join(RAVECONFIG, 'odim_source.xml')
 
 QUALITY_REGISTRY = os.path.join(RAVEETC, 'rave_pgf_quality_registry.xml')
+
+RAVE_QUALITY_CHAIN_REGISTRY_FILE = os.path.join(RAVECONFIG, 'rave_quality_chain_registry.xml')
 
 RAVE_TILE_REGISTRY = os.path.join(RAVEETC, 'rave_tile_registry.xml')
 

@@ -2,12 +2,10 @@ README for
 Radar Analysis and Visualization Environment
   R  A  V  E
 
-
 Anders Henja and Daniel Michelson
 Swedish Meteorological and Hydrological Institute
 
 March 2022
-
 
 <caveats> 
 RAVE has been developed on Ubuntu starting at version 8.04, and OSX. 

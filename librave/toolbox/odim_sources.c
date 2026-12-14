@@ -39,6 +39,10 @@ along with RAVE.  If not, see <http://www.gnu.org/licenses/>.
 #include "rave_utilities.h"
 #include <string.h>
 
+
+static int show_conflicting_entries = 0;
+
+
 /**
  * Represents the odim sources registry
  */
@@ -192,35 +196,71 @@ int OdimSources_add(OdimSources_t* self, OdimSource_t* source)
   RAVE_ASSERT((self != NULL), "self == NULL");
   if (source != NULL) {
     if (OdimSource_getNod(source) != NULL) {
-      result = RaveObjectHashTable_put(self->nod, OdimSource_getNod(source), (RaveCoreObject*)source); 
-      if (OdimSource_getWigos(source) != NULL) {
-        if (RaveObjectHashTable_exists(self->wigos, OdimSource_getWigos(source)) || !RaveObjectHashTable_put(self->wigos, OdimSource_getWigos(source), (RaveCoreObject*)source)) {
-          RAVE_WARNING1("Failed to add wigos to odim sources WIGOS: %s", OdimSource_getWigos(source));
+      OdimSource_t* conflicting = NULL;
+      int nodexist=0, wigosexist=0, wmoexist=0, radexist=0, plcexist=0;
+      nodexist = RaveObjectHashTable_exists(self->nod, OdimSource_getNod(source)) ? 1 : 0;
+      wigosexist = (OdimSource_getWigos(source) != NULL && RaveObjectHashTable_exists(self->wigos, OdimSource_getWigos(source))) ? 1 : 0;
+      wmoexist = (OdimSource_getWmo(source) != NULL && strcmp("00000", OdimSource_getWmo(source)) != 0 && RaveObjectHashTable_exists(self->wmo, OdimSource_getWmo(source))) ? 1 : 0;
+      radexist = (OdimSource_getRad(source) != NULL && RaveObjectHashTable_exists(self->rad, OdimSource_getRad(source))) ? 1 : 0;
+      plcexist = (OdimSource_getPlc(source) != NULL && RaveObjectHashTable_exists(self->plc, OdimSource_getPlc(source))) ? 1 : 0;
+
+      if (nodexist) {
+        RAVE_WARNING1("NOD already exist for '%s'", OdimSource_getNod(source));
+        goto done;
+      }
+
+      result = RaveObjectHashTable_put(self->nod, OdimSource_getNod(source), (RaveCoreObject*)source);
+      if (!result) {
+        goto done;
+      }
+
+      if (show_conflicting_entries && (wigosexist || wmoexist || radexist || plcexist)) {
+        if (wigosexist) {
+          conflicting = (OdimSource_t*)RaveObjectHashTable_get(self->wigos, OdimSource_getWigos(source));
+        } else if (wmoexist) {
+          conflicting = (OdimSource_t*)RaveObjectHashTable_get(self->wmo, OdimSource_getWmo(source));
+        } else if (radexist) {
+          conflicting = (OdimSource_t*)RaveObjectHashTable_get(self->rad, OdimSource_getRad(source));
+        } else if (plcexist) {
+          conflicting = (OdimSource_t*)RaveObjectHashTable_get(self->plc, OdimSource_getPlc(source));
+        }
+
+        if (conflicting == NULL) {
+          RAVE_WARNING2("Conflicting source '%s'. Problem identifying conflicting entry", OdimSource_getSource(source), OdimSource_getSource(conflicting));  
+        } else {
+          RAVE_WARNING2("Conflicting source '%s'. Conflicting with: '%s'", OdimSource_getSource(source), OdimSource_getSource(conflicting));
+        }
+        RAVE_OBJECT_RELEASE(conflicting);
+      }
+
+      if (OdimSource_getWigos(source) != NULL && !wigosexist) {
+        if (!RaveObjectHashTable_put(self->wigos, OdimSource_getWigos(source), (RaveCoreObject*)source)) {
+          RAVE_WARNING1("Failed to add wigos for %s", OdimSource_getSource(source));
         }
       }
 
-      if (OdimSource_getWmo(source) != NULL && strcmp("00000", OdimSource_getWmo(source)) != 0) {
-        if (RaveObjectHashTable_exists(self->wmo,OdimSource_getWmo(source)) || !RaveObjectHashTable_put(self->wmo, OdimSource_getWmo(source), (RaveCoreObject*)source)) {
-          RAVE_WARNING1("Failed to add wmo to odim sources WMO: %s", OdimSource_getWmo(source));
+      if (OdimSource_getWmo(source) != NULL && strcmp("00000", OdimSource_getWmo(source)) != 0 && !wmoexist) {
+        if (!RaveObjectHashTable_put(self->wmo, OdimSource_getWmo(source), (RaveCoreObject*)source)) {
+          RAVE_WARNING1("Failed to add wmo for %s", OdimSource_getSource(source));
         }
       }
 
-      if (OdimSource_getRad(source) != NULL) {
-        if (RaveObjectHashTable_exists(self->rad,OdimSource_getRad(source)) || !RaveObjectHashTable_put(self->rad, OdimSource_getRad(source), (RaveCoreObject*)source)) {
-          RAVE_WARNING1("Failed to add rad to odim sources RAD: %s", OdimSource_getRad(source));
+      if (OdimSource_getRad(source) != NULL && !radexist) {
+        if (!RaveObjectHashTable_put(self->rad, OdimSource_getRad(source), (RaveCoreObject*)source)) {
+          RAVE_WARNING1("Failed to add rad for %s", OdimSource_getSource(source));
         }
       }
 
-      if (OdimSource_getPlc(source) != NULL) {
-        if (RaveObjectHashTable_exists(self->plc, OdimSource_getPlc(source)) || !RaveObjectHashTable_put(self->plc, OdimSource_getPlc(source), (RaveCoreObject*)source)) {
-          RAVE_WARNING1("Failed to add plc to odim sources PLC: %s", OdimSource_getPlc(source));
+      if (OdimSource_getPlc(source) != NULL && !plcexist) {
+        if (!RaveObjectHashTable_put(self->plc, OdimSource_getPlc(source), (RaveCoreObject*)source)) {
+          RAVE_WARNING1("Failed to add plc for %s", OdimSource_getSource(source));
         }
       }
-
     } else {
       RAVE_ERROR0("Must specify nod in source to be able to add to registry");
     }
   }
+done:
   return result;
 }
 
@@ -306,6 +346,19 @@ RaveList_t* OdimSources_nods(OdimSources_t* self)
   return RaveObjectHashTable_keys(self->nod);
 }
 
+void OdimSources_setShowConflictingEntries(int v)
+{
+  if (v == 0) {
+    show_conflicting_entries = 0;
+  } else {
+    show_conflicting_entries = 1;
+  }
+}
+
+int OdimSources_getShowConflictingEntries()
+{
+  return show_conflicting_entries;
+}
 /*@} End of Interface functions */
 
 RaveCoreObjectType OdimSources_TYPE = {

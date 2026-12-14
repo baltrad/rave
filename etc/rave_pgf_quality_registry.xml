@@ -1,6 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <rave-pgf-quality-registry>
-  <!--<quality-plugin name="ropo" module="ropo_pgf_composite_quality_plugin" class="ropo_pgf_composite_quality_plugin"/>-->
+  <!-- <quality-plugin name="ropo" module="ropo_quality_plugin" class="ropo_quality_plugin"/>-->
+  <!-- <quality-plugin class="beamb_quality_plugin" module="beamb_quality_plugin" name="beamb" /> -->
   <quality-plugin name="rave-overshooting" module="rave_overshooting_quality_plugin" class="rave_overshooting_quality_plugin"/>
   <quality-plugin name="distance" module="rave_distance_quality_plugin" class="rave_distance_quality_plugin"/>
   <quality-plugin name="height" module="rave_height_quality_plugin" class="rave_height_quality_plugin"/>
@@ -15,10 +16,12 @@
   <quality-plugin name="qi-total:additive" module="rave_qitotal_quality_plugin" class="rave_qitotal_quality_additive"/>
   <quality-plugin name="qi-total:multiplicative" module="rave_qitotal_quality_plugin" class="rave_qitotal_quality_multiplicative"/>
   <quality-plugin class="dealias_plugin" module="rave_dealias_quality_plugin" name="dealias" />
+  <quality-plugin class="hoofdealias_plugin" module="rave_hoofdealias_quality_plugin" name="hoofdealias" />
   <quality-plugin name="zdiff" class="rave_zdiff_quality_plugin" module="rave_zdiff_quality_plugin" />
   <quality-plugin name="scansun" class="scansun_quality_plugin" module="rave_scansun_quality_plugin" />
   <quality-plugin class="rave_radarindex_quality_plugin" module="rave_radarindex_quality_plugin" name="radar-index"/>
   <quality-plugin name="drqc" module="ec_drqc_quality_plugin" class="ec_drqc_quality_plugin"/>
   <quality-plugin class="rave_elevationindex_quality_plugin" module="rave_radarindex_quality_plugin" name="elevation-index"/>
   <quality-plugin class="rave_pia_quality_plugin" module="rave_pia_quality_plugin" name="pia"/>
+  <quality-plugin class="rave_quality_chain_plugin" module="rave_quality_chain_plugin" name="qc-chain"/>
 </rave-pgf-quality-registry>

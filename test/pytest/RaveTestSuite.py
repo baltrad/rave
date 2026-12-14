@@ -100,6 +100,8 @@ if mock_imported:
 from area_registry_test import *
 
 from PyDealiasTest import *
+from PyHoofDealiasTest import *
+from rave_hoofdealias_quality_plugin_test import *
 
 from PyRadvolTest import *
 from PyCtfilterTest import *
@@ -156,6 +158,9 @@ from PyAcqvaFeatureMapTest import *
 
 from acqva_featuremap_generator_test import *
 from PyFileObjectTest import *
+from rave_pgf_apply_qc_plugin_test import *
+
+from rave_tempfile_test import *
 
 if __name__ == '__main__':
   unittest.main()
